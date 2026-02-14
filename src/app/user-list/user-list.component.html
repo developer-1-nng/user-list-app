@@ -1,0 +1,10 @@
+<h2>User List</h2>
+    <div *ngIf="isLoading">Loading users...</div>
+    <ul *ngIf="!isLoading && users.length > 0">
+      <li *ngFor="let user of users">
+        <strong>{{user.name}}</strong> &nbsp; <span>{{'('+user.email+')'}}</span>
+      </li>
+    </ul>
+    <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+    <p *ngIf="!isLoading && users.length === 0 && !errorMessage">No users found.</p>
+  
